@@ -9,16 +9,6 @@ const nextConfig = {
       },
     ],
   },
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      config.watchOptions = {
-        poll: 300,
-        aggregateTimeout: 200,
-        ignored: /node_modules/,
-      };
-    }
-    return config;
-  },
 };
 
 module.exports = nextConfig;

@@ -16,9 +16,9 @@ const envSchema = z.object({
   SMTP_USER: z.string().optional().or(z.literal('')),
   SMTP_PASS: z.string().optional().or(z.literal('')),
   SMTP_FROM_EMAIL: z.string().regex(/^(.+\s)?<[^@]+@[^>]+>$|^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Must be a valid email or "Name <email>" format').optional().or(z.literal('')),
-  CLOUDINARY_CLOUD_NAME: z.string().min(1),
-  CLOUDINARY_API_KEY: z.string().min(1),
-  CLOUDINARY_API_SECRET: z.string().min(1),
+  CLOUDINARY_CLOUD_NAME: z.string().optional().or(z.literal('')),
+  CLOUDINARY_API_KEY: z.string().optional().or(z.literal('')),
+  CLOUDINARY_API_SECRET: z.string().optional().or(z.literal('')),
   NEXT_PUBLIC_BASE_URL: z.string().url(),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 });

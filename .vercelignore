@@ -1,0 +1,7 @@
+.env
+.env.local
+.next/
+dev-stderr.log
+dev-stdout.log
+*.db
+*.db-journal

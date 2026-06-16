@@ -8,13 +8,14 @@
     "dev:clean": "if exist .next rmdir /s /q .next && next dev",
     "build": "next build",
     "start": "next start",
+    "postinstall": "prisma generate",
+    "vercel-build": "prisma generate && prisma migrate deploy && next build",
     "lint": "next lint",
     "prisma": "prisma",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio"
   },
   "dependencies": {
-    "@next/swc-win32-x64-msvc": "^14.2.3",
     "@prisma/client": "5.18.0",
     "bcryptjs": "2.4.3",
     "cloudinary": "^2.10.0",
