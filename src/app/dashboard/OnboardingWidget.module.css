@@ -1,0 +1,268 @@
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none !important;
+  }
+}
+
+.wrapper {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* ── Pill (collapsed) ────────────────────────────────────────────── */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem 0.5rem 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: 'Satoshi', system-ui, sans-serif;
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-on-background) 82%, white);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.12s ease;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--color-on-background);
+  outline-offset: 2px;
+}
+
+.pillLabel {
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+}
+
+.pillBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-on-background) 82%, white);
+  color: var(--color-surface);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── Expanded panel ──────────────────────────────────────────────── */
+
+.panel {
+  margin-bottom: 0.625rem;
+  opacity: 0;
+  transform: scaleY(0.95);
+  transform-origin: bottom center;
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  pointer-events: none;
+}
+
+.panelVisible {
+  opacity: 1;
+  transform: scaleY(1);
+  pointer-events: auto;
+}
+
+.panelInner {
+  width: 300px;
+  max-width: calc(100vw - 2.5rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem 0.625rem;
+}
+
+.title {
+  font-size: var(--typography-text-sm-font-size);
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-on-background) 82%, white);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.progressLabel {
+  font-size: var(--typography-text-xs-font-size);
+  color: color-mix(in srgb, var(--color-on-surface-variant) 78%, white);
+}
+
+.collapseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 78%, white);
+  transition: background 0.12s, color 0.12s;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.collapseBtn:hover {
+  background: var(--color-surface-variant);
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+}
+
+.collapseBtn:focus-visible {
+  outline: 2px solid var(--color-on-background);
+  outline-offset: 2px;
+}
+
+/* ── Progress bar ────────────────────────────────────────────────── */
+
+.progressTrack {
+  height: 2px;
+  background: var(--color-outline);
+  margin: 0 1rem 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: color-mix(in srgb, var(--color-on-background) 82%, white);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* ── Step list ──────────────────────────────────────────────────── */
+
+.stepList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.stepRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1rem;
+  font-size: var(--typography-text-xs-font-size);
+  transition: background 0.1s;
+}
+
+.stepRow:hover {
+  background: var(--color-surface-variant);
+}
+
+.stepRow + .stepRow {
+  border-top: 1px solid var(--color-outline);
+}
+
+.stepIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+.stepIconDone {
+  color: var(--color-tertiary);
+}
+
+.stepCircle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-outline);
+}
+
+.stepContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepLabelDone {
+  color: color-mix(in srgb, var(--color-on-surface-variant) 75%, white);
+  text-decoration: line-through;
+  font-size: var(--typography-text-xs-font-size);
+}
+
+.stepLabel {
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+}
+
+.stepLink {
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stepLink:hover {
+  text-decoration: underline;
+}
+
+.stepLinkNext {
+  color: color-mix(in srgb, var(--color-on-background) 85%, white);
+  font-weight: 600;
+}
+
+/* ── Done footer ────────────────────────────────────────────────── */
+
+.doneFooter {
+  padding: 0.625rem 1rem;
+  border-top: 1px solid var(--color-outline);
+  display: flex;
+  justify-content: center;
+}
+
+.dismissBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 600;
+  font-family: 'Satoshi', system-ui, sans-serif;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 78%, white);
+  background: none;
+  border: 1px solid var(--color-outline);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.dismissBtn:hover {
+  background: var(--color-surface-variant);
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+}
+
+.dismissBtn:focus-visible {
+  outline: 2px solid var(--color-on-background);
+  outline-offset: 2px;
+}

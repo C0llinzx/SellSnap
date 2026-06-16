@@ -1,0 +1,102 @@
+.heading {
+  font-size: var(--typography-display-xs-font-size);
+  font-weight: 700;
+  color: var(--color-on-surface);
+  margin-bottom: 2rem;
+}
+
+.filterRow {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+}
+
+.filterBtn {
+  padding: 0.25rem 0.75rem;
+  font-size: var(--typography-text-sm-font-size);
+  font-weight: 500;
+  font-family: 'Satoshi', system-ui, sans-serif;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 78%, white);
+  background: none;
+  border: 1px solid var(--color-outline);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.filterBtn:hover {
+  background: var(--color-surface-variant);
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+}
+
+.filterActive {
+  background: var(--color-surface-variant);
+  color: color-mix(in srgb, var(--color-on-background) 85%, white);
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--color-on-surface-variant);
+  padding: 2rem 0;
+}
+
+.table {
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-container);
+  font-size: var(--typography-text-sm-font-size);
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  font-size: var(--typography-text-sm-font-size);
+  color: var(--color-on-surface);
+  border-top: 1px solid var(--color-outline-variant);
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s ease;
+  font-family: 'Satoshi', system-ui, sans-serif;
+}
+
+.tableRow:hover {
+  background: var(--color-surface-variant);
+}
+
+.orderId {
+  font-family: monospace;
+  font-size: var(--typography-text-xs-font-size);
+  color: var(--color-on-surface-variant);
+}
+
+.statusPending {
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.statusPaid {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.statusFailed {
+  color: var(--color-error);
+  font-weight: 600;
+}

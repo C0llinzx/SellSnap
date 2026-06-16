@@ -1,0 +1,319 @@
+/* ── Page header ──────────────────────────────────────────────────── */
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pageTitle {
+  font-size: var(--typography-display-xs-font-size);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-on-background) 82%, white);
+  letter-spacing: -0.02em;
+  margin-bottom: 2px;
+}
+
+.pageGreeting {
+  font-size: var(--typography-text-sm-font-size);
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.25rem;
+  height: 38px;
+  font-size: var(--typography-text-sm-font-size);
+  font-weight: 600;
+  font-family: 'Satoshi', system-ui, sans-serif;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.12s ease;
+}
+
+.primaryBtn:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+/* ── Metrics row ─────────────────────────────────────────────────── */
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.metricCard {
+  padding: 1rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metricTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metricSub {
+  font-size: var(--typography-text-xs-font-size);
+  color: color-mix(in srgb, var(--color-on-surface-variant) 75%, white);
+  margin-top: 2px;
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 600;
+}
+
+.trendUp {
+  color: hsl(142, 50%, 40%);
+}
+
+.trendDown {
+  color: hsl(0, 65%, 50%);
+}
+
+.metricLabel {
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 78%, white);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metricValue {
+  font-size: var(--typography-text-xl-font-size);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-on-background) 82%, white);
+  letter-spacing: -0.01em;
+}
+
+/* ── Orders section ──────────────────────────────────────────────── */
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.sectionTitle {
+  font-size: var(--typography-text-sm-font-size);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-on-background) 82%, white);
+}
+
+.viewAll {
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+  text-decoration: none;
+  transition: color 0.12s;
+}
+
+.viewAll:hover {
+  color: color-mix(in srgb, var(--color-on-background) 85%, white);
+  text-decoration: none;
+}
+
+/* ── Table ───────────────────────────────────────────────────────── */
+
+.tableWrap {
+  border: 1px solid var(--color-outline);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+}
+
+.tHead {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  background: #fff;
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 75%, white);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: var(--typography-text-sm-font-size);
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+  border-top: 1px solid var(--color-outline);
+  transition: background 0.1s ease;
+  align-items: center;
+}
+
+.tRow:hover {
+  background: var(--color-surface-bright);
+}
+
+.tProduct {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tAmount {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-on-background) 82%, white);
+}
+
+.tDate {
+  color: color-mix(in srgb, var(--color-on-surface-variant) 78%, white);
+  font-size: var(--typography-text-xs-font-size);
+}
+
+/* ── Status pills ────────────────────────────────────────────────── */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 0.5rem;
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 600;
+  border-radius: 999px;
+  width: fit-content;
+  height: 20px;
+}
+
+.pillPaid {
+  color: hsl(142, 45%, 35%);
+  background: color-mix(in srgb, hsl(142, 50%, 40%) 10%, transparent);
+}
+
+.pillPending {
+  color: color-mix(in srgb, var(--color-warning) 80%, white);
+  background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+}
+
+.pillFailed {
+  color: color-mix(in srgb, var(--color-error) 80%, white);
+  background: color-mix(in srgb, var(--color-error) 10%, transparent);
+}
+
+/* ── Empty state ────────────────────────────────────────────────── */
+
+.emptyState {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--color-outline);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.emptyIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--color-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 75%, white);
+  margin-bottom: 0.25rem;
+}
+
+.emptyTitle {
+  font-size: var(--typography-text-sm-font-size);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+}
+
+.emptyDesc {
+  font-size: var(--typography-text-sm-font-size);
+  color: color-mix(in srgb, var(--color-on-surface-variant) 78%, white);
+  max-width: 300px;
+}
+
+.emptyCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 600;
+  font-family: 'Satoshi', system-ui, sans-serif;
+  color: color-mix(in srgb, var(--color-on-background) 82%, white);
+  background: var(--color-surface-variant);
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+.emptyCta:hover {
+  background: var(--color-outline);
+  text-decoration: none;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .primaryBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .tHead {
+    display: none;
+  }
+
+  .tRow {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .tRow:first-child {
+    border-top: none;
+  }
+
+  .tAmount {
+    font-weight: 600;
+  }
+}

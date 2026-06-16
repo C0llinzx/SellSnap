@@ -1,0 +1,113 @@
+// Learn more about Prisma schemas: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String     @id @default(uuid())
+  name               String
+  email              String     @unique
+  businessName       String     @map("business_name")
+  passwordHash       String     @map("password_hash")
+  username           String?    @unique
+  onboardingStep     Int        @default(0) @map("onboarding_step")
+  onboardingCompleted Boolean   @default(false) @map("onboarding_completed")
+  subaccountId       String?    @map("subaccount_id")
+  bankCode           String?    @map("bank_code")
+  accountNumber      String?    @map("account_number")
+  accountName        String?    @map("account_name")
+  bankName           String?    @map("bank_name")
+  resetToken         String?    @map("reset_token")
+  resetTokenExpiresAt DateTime? @map("reset_token_expires_at")
+  createdAt          DateTime   @default(now()) @map("created_at")
+
+  products Product[]
+
+  @@map("users")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  name        String
+  description String
+  // Stored in kobo (minor units). Never use floats for money.
+  price       Int
+  imageUrl    String   @map("image_url")
+  uniqueSlug  String   @unique @map("unique_slug")
+  isPlaceholder Boolean @default(false) @map("is_placeholder")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@index([uniqueSlug])
+  @@map("products")
+}
+
+model Order {
+  id                   String      @id @default(uuid())
+  productId            String      @map("product_id")
+  buyerEmail           String?     @map("buyer_email")
+  // Stored in kobo (minor units). Matches product price at time of order creation.
+  amount               Int
+  status               String      @default("pending")
+  // This is the Flutterwave tx_ref. Unique to prevent duplicate processing.
+  transactionReference String      @unique @map("transaction_reference")
+  createdAt            DateTime    @default(now()) @map("created_at")
+
+  product  Product  @relation(fields: [productId], references: [id])
+  payments Payment[]
+
+  @@index([transactionReference])
+  @@map("orders")
+}
+
+model Payment {
+  id               String   @id @default(uuid())
+  orderId          String   @map("order_id")
+  // The reference Flutterwave returns after verifying the transaction.
+  gatewayReference String   @unique @map("gateway_reference")
+  status           String
+  paidAt           DateTime @map("paid_at")
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@map("payments")
+}
+
+model EmailLog {
+  id        String   @id @default(uuid())
+  orderId   String?  @map("order_id")
+  recipient String
+  subject   String
+  event     String   // 'sent' | 'failed'
+  message   String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([orderId])
+  @@index([event])
+  @@map("email_logs")
+}
+
+model PaymentLog {
+  id              String   @id @default(uuid())
+  orderId         String?  @map("order_id")
+  transactionRef  String?  @map("transaction_reference")
+  event           String   // e.g. 'init', 'callback_received', 'webhook_received', 'verification_success', 'verification_failed', 'amount_mismatch', 'payment_processed', 'duplicate_skipped', 'order_not_found'
+  message         String
+  metadata        String?  // JSON blob for extra context (amount, gateway ref, error details, etc.)
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@index([orderId])
+  @@index([event])
+  @@map("payment_logs")
+}
+
+

@@ -1,0 +1,136 @@
+.layout {
+  display: flex;
+  min-height: 100svh;
+}
+
+.sidebar {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-bright);
+  border-right: 1px solid var(--color-outline);
+  padding: 1.5rem 0.75rem;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: var(--typography-text-lg-font-size);
+  color: color-mix(in srgb, var(--color-on-background) 82%, white);
+  text-decoration: none;
+  padding: 0 0.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  letter-spacing: -0.02em;
+}
+
+.navSection {
+  font-size: var(--typography-text-xs-font-size);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-on-surface-variant) 78%, white);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 6px;
+  font-size: var(--typography-text-sm-font-size);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-on-surface) 82%, white);
+  text-decoration: none;
+  transition: background 0.12s ease, color 0.12s ease;
+  height: 32px;
+}
+
+.navLink:hover {
+  background: var(--color-surface-variant);
+  text-decoration: none;
+}
+
+.navLinkActive {
+  background: var(--color-surface-variant);
+  color: color-mix(in srgb, var(--color-on-background) 85%, white);
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.userSection {
+  border-top: 1px solid var(--color-outline);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.625rem 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--color-outline);
+    gap: 0.375rem;
+  }
+
+  .logo {
+    margin-bottom: 0;
+    margin-right: auto;
+    font-size: var(--typography-text-sm-font-size);
+    padding: 0;
+  }
+
+  .navSection {
+    display: none;
+  }
+
+  .nav {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .navLink {
+    padding: 0.375rem 0.5rem;
+    font-size: var(--typography-text-xs-font-size);
+    gap: 0.25rem;
+    height: 28px;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .userSection {
+    padding-top: 0;
+    border-top: none;
+    margin-top: 0;
+  }
+
+  .main {
+    padding: 1rem 1.25rem;
+  }
+}

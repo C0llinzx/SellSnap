@@ -1,0 +1,42 @@
+{
+  "name": "sellsnap",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:poll": "set WATCHPACK_POLLING=true && next dev",
+    "dev:clean": "if exist .next rmdir /s /q .next && next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "prisma": "prisma",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@next/swc-win32-x64-msvc": "^14.2.3",
+    "@prisma/client": "5.18.0",
+    "bcryptjs": "2.4.3",
+    "cloudinary": "^2.10.0",
+    "dotenv": "16.4.5",
+    "iron-session": "8.0.0",
+    "lucide-react": "^1.18.0",
+    "next": "14.2.3",
+    "nodemailer": "^9.0.0",
+    "react": "18.3.0",
+    "react-dom": "18.3.0",
+    "resend": "^1.1.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "20.14.2",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.3",
+    "prisma": "5.18.0",
+    "typescript": "5.5.4"
+  }
+}

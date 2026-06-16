@@ -1,0 +1,387 @@
+  ▲ Next.js 14.2.3
+  - Local:        http://localhost:3000
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 1155ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 5.5s (771 modules)
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`is_placeholder`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`name` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`onboarding_completed`, `main`.`users`.`onboarding_step`, `main`.`users`.`subaccount_id` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`created_at` >= ? AND `main`.`orders`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE (`main`.`products`.`user_id` = ? AND `main`.`products`.`created_at` >= ? AND `main`.`products`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`is_placeholder`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`name` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ? AND `main`.`orders`.`created_at` >= ? AND `main`.`orders`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ? AND `main`.`orders`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) ORDER BY `main`.`orders`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`id` IN (?,?,?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at`, COALESCE(`aggr_selection_0_Order`.`_aggr_count_orders`, 0) AS `_aggr_count_orders` FROM `main`.`products` LEFT JOIN (SELECT `main`.`orders`.`product_id`, COUNT(*) AS `_aggr_count_orders` FROM `main`.`orders` WHERE 1=1 GROUP BY `main`.`orders`.`product_id`) AS `aggr_selection_0_Order` ON (`main`.`products`.`id` = `aggr_selection_0_Order`.`product_id`) WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) ORDER BY `main`.`orders`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`id` IN (?,?) LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE (`main`.`products`.`user_id` = ? AND `main`.`products`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+ GET /dashboard 200 in 6184ms
+ ○ Compiling /p/[slug] ...
+ ✓ Compiled /p/[slug] in 782ms (743 modules)
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`unique_slug` IN (?,?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`name`, `main`.`users`.`email`, `main`.`users`.`business_name`, `main`.`users`.`password_hash`, `main`.`users`.`username`, `main`.`users`.`onboarding_step`, `main`.`users`.`onboarding_completed`, `main`.`users`.`subaccount_id`, `main`.`users`.`bank_code`, `main`.`users`.`account_number`, `main`.`users`.`account_name`, `main`.`users`.`bank_name`, `main`.`users`.`reset_token`, `main`.`users`.`reset_token_expires_at`, `main`.`users`.`created_at` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+ GET /p/custom-t-shirt 200 in 1406ms
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE (`main`.`products`.`unique_slug` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`orders` (`id`, `product_id`, `buyer_email`, `amount`, `status`, `transaction_reference`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `product_id` AS `product_id`, `buyer_email` AS `buyer_email`, `amount` AS `amount`, `status` AS `status`, `transaction_reference` AS `transaction_reference`, `created_at` AS `created_at`
+prisma:query INSERT INTO `main`.`payment_logs` (`id`, `order_id`, `transaction_reference`, `event`, `message`, `metadata`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `transaction_reference` AS `transaction_reference`, `event` AS `event`, `message` AS `message`, `metadata` AS `metadata`, `created_at` AS `created_at`
+ POST /p/custom-t-shirt 303 in 1834ms
+prisma:query INSERT INTO `main`.`payment_logs` (`id`, `order_id`, `transaction_reference`, `event`, `message`, `metadata`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `transaction_reference` AS `transaction_reference`, `event` AS `event`, `message` AS `message`, `metadata` AS `metadata`, `created_at` AS `created_at`
+ ✓ Compiled /api/payments/callback in 454ms (446 modules)
+prisma:query SELECT 1
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` WHERE (`main`.`orders`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`id` IN (?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`name`, `main`.`users`.`email`, `main`.`users`.`business_name`, `main`.`users`.`password_hash`, `main`.`users`.`username`, `main`.`users`.`onboarding_step`, `main`.`users`.`onboarding_completed`, `main`.`users`.`subaccount_id`, `main`.`users`.`bank_code`, `main`.`users`.`account_number`, `main`.`users`.`account_name`, `main`.`users`.`bank_name`, `main`.`users`.`reset_token`, `main`.`users`.`reset_token_expires_at`, `main`.`users`.`created_at` FROM `main`.`users` WHERE `main`.`users`.`id` IN (?) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`payment_logs` (`id`, `order_id`, `transaction_reference`, `event`, `message`, `metadata`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `transaction_reference` AS `transaction_reference`, `event` AS `event`, `message` AS `message`, `metadata` AS `metadata`, `created_at` AS `created_at`
+prisma:query SELECT 1
+prisma:query INSERT INTO `main`.`payment_logs` (`id`, `order_id`, `transaction_reference`, `event`, `message`, `metadata`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `transaction_reference` AS `transaction_reference`, `event` AS `event`, `message` AS `message`, `metadata` AS `metadata`, `created_at` AS `created_at`
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`amount`, `main`.`orders`.`transaction_reference` FROM `main`.`orders` WHERE (`main`.`orders`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query BEGIN IMMEDIATE
+prisma:query UPDATE `main`.`orders` SET `status` = ? WHERE (`main`.`orders`.`id` = ? AND 1=1) RETURNING `id` AS `id`, `product_id` AS `product_id`, `buyer_email` AS `buyer_email`, `amount` AS `amount`, `status` AS `status`, `transaction_reference` AS `transaction_reference`, `created_at` AS `created_at`
+prisma:query INSERT INTO `main`.`payments` (`id`, `order_id`, `gateway_reference`, `status`, `paid_at`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `gateway_reference` AS `gateway_reference`, `status` AS `status`, `paid_at` AS `paid_at`
+prisma:query COMMIT
+ GET /api/payments/callback?orderId=cb43a79f-4faf-4766-8e33-705e9e6d68d8&status=completed&tx_ref=44c98ea4-39ba-49cb-9ca2-1ee0cb1f0267&transaction_id=10301959 307 in 1390ms
+prisma:query INSERT INTO `main`.`payment_logs` (`id`, `order_id`, `transaction_reference`, `event`, `message`, `metadata`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `transaction_reference` AS `transaction_reference`, `event` AS `event`, `message` AS `message`, `metadata` AS `metadata`, `created_at` AS `created_at`
+ ✓ Compiled /payment/success in 416ms (781 modules)
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` WHERE (`main`.`orders`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`id` IN (?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`payments`.`id`, `main`.`payments`.`order_id`, `main`.`payments`.`gateway_reference`, `main`.`payments`.`status`, `main`.`payments`.`paid_at` FROM `main`.`payments` WHERE `main`.`payments`.`order_id` IN (?) ORDER BY `main`.`payments`.`paid_at` DESC LIMIT ? OFFSET ?
+ GET /payment/success?orderId=cb43a79f-4faf-4766-8e33-705e9e6d68d8 200 in 639ms
+ ✓ Compiled / in 326ms (788 modules)
+prisma:query SELECT 1
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` WHERE (`main`.`orders`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`id` IN (?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`payments`.`id`, `main`.`payments`.`order_id`, `main`.`payments`.`gateway_reference`, `main`.`payments`.`status`, `main`.`payments`.`paid_at` FROM `main`.`payments` WHERE `main`.`payments`.`order_id` IN (?) LIMIT ? OFFSET ?
+ POST /dashboard 200 in 88ms
+ ✓ Compiled in 302ms (428 modules)
+ ✓ Compiled in 185ms (428 modules)
+prisma:query SELECT 1
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`unique_slug` IN (?,?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`name`, `main`.`users`.`email`, `main`.`users`.`business_name`, `main`.`users`.`password_hash`, `main`.`users`.`username`, `main`.`users`.`onboarding_step`, `main`.`users`.`onboarding_completed`, `main`.`users`.`subaccount_id`, `main`.`users`.`bank_code`, `main`.`users`.`account_number`, `main`.`users`.`account_name`, `main`.`users`.`bank_name`, `main`.`users`.`reset_token`, `main`.`users`.`reset_token_expires_at`, `main`.`users`.`created_at` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+ GET /p/9up5bcfvrk 200 in 239ms
+ ✓ Compiled /_not-found in 457ms (749 modules)
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 2s (973 modules)
+ GET /_next/static/chunks/webpack.js 404 in 2908ms
+ GET /_next/static/chunks/main-app.js 404 in 2907ms
+ POST /p/9up5bcfvrk 500 in 982ms
+ GET / 500 in 38ms
+ GET /dashboard 500 in 49ms
+ GET /dashboard 404 in 238ms
+ GET /dashboard 404 in 228ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 232ms
+ GET /dashboard 404 in 233ms
+ GET /dashboard 404 in 222ms
+ GET /dashboard 404 in 232ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 233ms
+ GET /dashboard 404 in 247ms
+ GET /dashboard 404 in 232ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 230ms
+ GET /dashboard 404 in 230ms
+ GET /dashboard 404 in 234ms
+ GET /dashboard 404 in 230ms
+ GET /dashboard 404 in 235ms
+ GET /dashboard 404 in 234ms
+ GET /dashboard 404 in 233ms
+ GET /dashboard 404 in 236ms
+ GET /dashboard 404 in 237ms
+ GET /dashboard 404 in 236ms
+ GET /dashboard 404 in 235ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 229ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 232ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 232ms
+ GET /dashboard 404 in 230ms
+ GET /dashboard 404 in 215ms
+ GET /dashboard 404 in 231ms
+ GET /dashboard 404 in 224ms
+ GET /dashboard 404 in 217ms
+ GET /dashboard 404 in 232ms
+ GET /dashboard 404 in 234ms
+ GET /dashboard 404 in 228ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /p/custom-t-shirt 404 in 227ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 224ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 220ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 235ms
+ GET /p/custom-t-shirt 404 in 229ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 231ms
+ GET /p/custom-t-shirt 404 in 227ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 231ms
+ GET /p/custom-t-shirt 404 in 229ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 227ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 222ms
+ GET /dashboard 404 in 231ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 229ms
+ GET /dashboard 404 in 231ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 228ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 231ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 229ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 239ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 234ms
+ GET /dashboard 404 in 235ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 230ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 234ms
+ GET /dashboard 404 in 231ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 232ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 236ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 236ms
+ GET /p/custom-t-shirt 404 in 232ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 235ms
+ GET /p/custom-t-shirt 404 in 230ms
+ GET /dashboard 404 in 229ms
+ GET /p/custom-t-shirt 404 in 237ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 235ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 231ms
+ GET /dashboard 404 in 233ms
+ GET /p/custom-t-shirt 404 in 229ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 233ms
+ GET /dashboard 404 in 234ms
+ GET /p/custom-t-shirt 404 in 230ms
+prisma:query SELECT 1
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`is_placeholder`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`name` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`onboarding_completed`, `main`.`users`.`onboarding_step`, `main`.`users`.`subaccount_id` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE (`main`.`products`.`user_id` = ? AND `main`.`products`.`created_at` >= ? AND `main`.`products`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`created_at` >= ? AND `main`.`orders`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) ORDER BY `main`.`orders`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ? AND `main`.`orders`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`is_placeholder`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`name` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE (`main`.`products`.`user_id` = ? AND `main`.`products`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) ORDER BY `main`.`orders`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ? AND `main`.`orders`.`created_at` >= ? AND `main`.`orders`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at`, COALESCE(`aggr_selection_0_Order`.`_aggr_count_orders`, 0) AS `_aggr_count_orders` FROM `main`.`products` LEFT JOIN (SELECT `main`.`orders`.`product_id`, COUNT(*) AS `_aggr_count_orders` FROM `main`.`orders` WHERE 1=1 GROUP BY `main`.`orders`.`product_id`) AS `aggr_selection_0_Order` ON (`main`.`products`.`id` = `aggr_selection_0_Order`.`product_id`) WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+ GET /dashboard 200 in 258ms
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE (`main`.`products`.`user_id` = ? AND `main`.`products`.`created_at` >= ? AND `main`.`products`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`is_placeholder`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`name` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ? AND `main`.`orders`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) ORDER BY `main`.`orders`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`created_at` >= ? AND `main`.`orders`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE (`main`.`products`.`user_id` = ? AND `main`.`products`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ? AND `main`.`orders`.`created_at` >= ? AND `main`.`orders`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`onboarding_completed`, `main`.`users`.`onboarding_step`, `main`.`users`.`subaccount_id` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) ORDER BY `main`.`orders`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at`, COALESCE(`aggr_selection_0_Order`.`_aggr_count_orders`, 0) AS `_aggr_count_orders` FROM `main`.`products` LEFT JOIN (SELECT `main`.`orders`.`product_id`, COUNT(*) AS `_aggr_count_orders` FROM `main`.`orders` WHERE 1=1 GROUP BY `main`.`orders`.`product_id`) AS `aggr_selection_0_Order` ON (`main`.`products`.`id` = `aggr_selection_0_Order`.`product_id`) WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`is_placeholder`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`name` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) LIMIT ? OFFSET ?) AS `sub`
+ GET /dashboard 200 in 88ms
+ GET /p/custom-t-shirt 404 in 242ms
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`unique_slug` IN (?,?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`name`, `main`.`users`.`email`, `main`.`users`.`business_name`, `main`.`users`.`password_hash`, `main`.`users`.`username`, `main`.`users`.`onboarding_step`, `main`.`users`.`onboarding_completed`, `main`.`users`.`subaccount_id`, `main`.`users`.`bank_code`, `main`.`users`.`account_number`, `main`.`users`.`account_name`, `main`.`users`.`bank_name`, `main`.`users`.`reset_token`, `main`.`users`.`reset_token_expires_at`, `main`.`users`.`created_at` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+ GET /p/custom-t-shirt 200 in 129ms
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`unique_slug` IN (?,?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`name`, `main`.`users`.`email`, `main`.`users`.`business_name`, `main`.`users`.`password_hash`, `main`.`users`.`username`, `main`.`users`.`onboarding_step`, `main`.`users`.`onboarding_completed`, `main`.`users`.`subaccount_id`, `main`.`users`.`bank_code`, `main`.`users`.`account_number`, `main`.`users`.`account_name`, `main`.`users`.`bank_name`, `main`.`users`.`reset_token`, `main`.`users`.`reset_token_expires_at`, `main`.`users`.`created_at` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+ GET /p/custom-t-shirt 200 in 68ms
+ ✓ Compiled /api/payments/callback in 421ms (502 modules)
+prisma:query SELECT 1
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` WHERE (`main`.`orders`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`id` IN (?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`name`, `main`.`users`.`email`, `main`.`users`.`business_name`, `main`.`users`.`password_hash`, `main`.`users`.`username`, `main`.`users`.`onboarding_step`, `main`.`users`.`onboarding_completed`, `main`.`users`.`subaccount_id`, `main`.`users`.`bank_code`, `main`.`users`.`account_number`, `main`.`users`.`account_name`, `main`.`users`.`bank_name`, `main`.`users`.`reset_token`, `main`.`users`.`reset_token_expires_at`, `main`.`users`.`created_at` FROM `main`.`users` WHERE `main`.`users`.`id` IN (?) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`payment_logs` (`id`, `order_id`, `transaction_reference`, `event`, `message`, `metadata`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `transaction_reference` AS `transaction_reference`, `event` AS `event`, `message` AS `message`, `metadata` AS `metadata`, `created_at` AS `created_at`
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`unique_slug` IN (?,?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`unique_slug` IN (?,?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`name`, `main`.`users`.`email`, `main`.`users`.`business_name`, `main`.`users`.`password_hash`, `main`.`users`.`username`, `main`.`users`.`onboarding_step`, `main`.`users`.`onboarding_completed`, `main`.`users`.`subaccount_id`, `main`.`users`.`bank_code`, `main`.`users`.`account_number`, `main`.`users`.`account_name`, `main`.`users`.`bank_name`, `main`.`users`.`reset_token`, `main`.`users`.`reset_token_expires_at`, `main`.`users`.`created_at` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`name`, `main`.`users`.`email`, `main`.`users`.`business_name`, `main`.`users`.`password_hash`, `main`.`users`.`username`, `main`.`users`.`onboarding_step`, `main`.`users`.`onboarding_completed`, `main`.`users`.`subaccount_id`, `main`.`users`.`bank_code`, `main`.`users`.`account_number`, `main`.`users`.`account_name`, `main`.`users`.`bank_name`, `main`.`users`.`reset_token`, `main`.`users`.`reset_token_expires_at`, `main`.`users`.`created_at` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE (`main`.`products`.`user_id` = ? AND `main`.`products`.`created_at` >= ? AND `main`.`products`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ? AND `main`.`orders`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE (`main`.`products`.`user_id` = ? AND `main`.`products`.`created_at` >= ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) ORDER BY `main`.`orders`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`product_id`, `main`.`orders`.`buyer_email`, `main`.`orders`.`amount`, `main`.`orders`.`status`, `main`.`orders`.`transaction_reference`, `main`.`orders`.`created_at` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) ORDER BY `main`.`orders`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at`, COALESCE(`aggr_selection_0_Order`.`_aggr_count_orders`, 0) AS `_aggr_count_orders` FROM `main`.`products` LEFT JOIN (SELECT `main`.`orders`.`product_id`, COUNT(*) AS `_aggr_count_orders` FROM `main`.`orders` WHERE 1=1 GROUP BY `main`.`orders`.`product_id`) AS `aggr_selection_0_Order` ON (`main`.`products`.`id` = `aggr_selection_0_Order`.`product_id`) WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`created_at` >= ? AND `main`.`orders`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ?) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`is_placeholder`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`name` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`id` IN (?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`user_id`, `main`.`products`.`name`, `main`.`products`.`description`, `main`.`products`.`price`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`is_placeholder`, `main`.`products`.`created_at` FROM `main`.`products` WHERE `main`.`products`.`id` IN (?) LIMIT ? OFFSET ?
+prisma:query SELECT `main`.`users`.`id`, `main`.`users`.`onboarding_completed`, `main`.`users`.`onboarding_step`, `main`.`users`.`subaccount_id` FROM `main`.`users` WHERE (`main`.`users`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`orders`.`id` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE (`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) LIMIT ? OFFSET ?) AS `sub`
+prisma:query SELECT `main`.`products`.`id`, `main`.`products`.`is_placeholder`, `main`.`products`.`image_url`, `main`.`products`.`unique_slug`, `main`.`products`.`name` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? ORDER BY `main`.`products`.`created_at` DESC LIMIT ? OFFSET ?
+prisma:query SELECT SUM(`amount`) FROM (SELECT `main`.`orders`.`amount` FROM `main`.`orders` LEFT JOIN `main`.`products` AS `j1` ON (`j1`.`id`) = (`main`.`orders`.`product_id`) WHERE ((`j1`.`user_id` = ? AND (`j1`.`id` IS NOT NULL)) AND `main`.`orders`.`status` = ? AND `main`.`orders`.`created_at` >= ? AND `main`.`orders`.`created_at` < ?) LIMIT ? OFFSET ?) AS `sub`
+ GET / 200 in 309ms
+prisma:query SELECT COUNT(*) FROM (SELECT `main`.`products`.`id` FROM `main`.`products` WHERE `main`.`products`.`user_id` = ? LIMIT ? OFFSET ?) AS `sub`
+ GET /p/9up5bcfvrk 200 in 321ms
+prisma:query SELECT `main`.`orders`.`id`, `main`.`orders`.`amount`, `main`.`orders`.`transaction_reference` FROM `main`.`orders` WHERE (`main`.`orders`.`id` = ? AND 1=1) LIMIT ? OFFSET ?
+prisma:query INSERT INTO `main`.`payment_logs` (`id`, `order_id`, `transaction_reference`, `event`, `message`, `metadata`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `transaction_reference` AS `transaction_reference`, `event` AS `event`, `message` AS `message`, `metadata` AS `metadata`, `created_at` AS `created_at`
+prisma:query BEGIN IMMEDIATE
+prisma:query UPDATE `main`.`orders` SET `status` = ? WHERE (`main`.`orders`.`id` = ? AND 1=1) RETURNING `id` AS `id`, `product_id` AS `product_id`, `buyer_email` AS `buyer_email`, `amount` AS `amount`, `status` AS `status`, `transaction_reference` AS `transaction_reference`, `created_at` AS `created_at`
+prisma:query INSERT INTO `main`.`payments` (`id`, `order_id`, `gateway_reference`, `status`, `paid_at`) VALUES (?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `gateway_reference` AS `gateway_reference`, `status` AS `status`, `paid_at` AS `paid_at`
+prisma:query COMMIT
+ GET /api/payments/callback?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23&status=completed&tx_ref=eff79a10-65e2-43fa-a590-f6be6593bc7a&transaction_id=10301972 307 in 4869ms
+prisma:query INSERT INTO `main`.`payment_logs` (`id`, `order_id`, `transaction_reference`, `event`, `message`, `metadata`, `created_at`) VALUES (?,?,?,?,?,?,?) RETURNING `id` AS `id`, `order_id` AS `order_id`, `transaction_reference` AS `transaction_reference`, `event` AS `event`, `message` AS `message`, `metadata` AS `metadata`, `created_at` AS `created_at`
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 445ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 449ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 454ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 442ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 448ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 450ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 448ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 449ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 450ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 443ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 453ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 452ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 452ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 435ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 446ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 433ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 437ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 450ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 447ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 448ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 434ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 451ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 434ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 451ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 432ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 438ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 431ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 441ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 434ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 446ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 434ms
+ GET / 200 in 53ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 496ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 449ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 451ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 450ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 432ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 432ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 435ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 436ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 448ms
+ GET /payment/success?orderId=d1e2dc4b-4f7a-4b47-9ee5-cd57c2714c23 404 in 433ms
